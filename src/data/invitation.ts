@@ -152,12 +152,13 @@ export const INVITATION_DATA = {
       "Dharmasagar Mandal,",
       "Warangal District.",
     ],
-    mapQuery: "17.3377688,78.3860549",
-    // Direct coordinates used so stale Vercel env vars cannot override the updated pin
+    mapQuery: "Devunoor Village, Dharmasagar Mandal, Warangal District, Telangana",
+    // Direct venue share link for directions (no env-var override so stale Vercel settings cannot replace it)
     directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=17.3377688,78.3860549",
+      "https://maps.app.goo.gl/knVb5pDkGAeVakMB6?g_st=aw",
+    // Embedded map uses the confirmed venue address until the exact venue coordinates/embed URL are provided
     embedUrl:
-      "https://maps.google.com/maps?q=17.3377688,78.3860549&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Devunoor+Village,+Dharmasagar+Mandal,+Warangal+District,+Telangana&t=&z=13&ie=UTF8&iwloc=&output=embed",
   },
 
   hospitality: {
