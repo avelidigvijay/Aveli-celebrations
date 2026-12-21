@@ -33,7 +33,7 @@ You can edit any event, time, performer, or image at any time in `src/data/invit
 - Hospitality section with traditional banana-leaf feast illustration
 - Interactive filterable Photo Gallery with full-screen lightbox & mobile swipe support
 - Validated RSVP form connected to `/api/rsvp` (honest unconfigured state until a backend is connected)
-- Background music mute/unmute toggle (starts only after user interaction; uses a built-in serene tanpura drone unless a custom MP3 is configured)
+- Background music mute/unmute toggle (starts only after user interaction; plays the bundled track at `/audio/background-music.m4a` unless overridden via `NEXT_PUBLIC_BACKGROUND_AUDIO_URL`)
 - Responsive mobile-first design with floating section navigation & SEO metadata
 
 ## Local Setup & Installation
@@ -62,8 +62,8 @@ Copy `.env.example` to `.env.local` and configure whichever optional integration
 2. **Google Maps Override** (optional):
    - `NEXT_PUBLIC_GOOGLE_MAPS_URL`
    - `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL`
-3. **Background Music MP3** (optional):
-   - Place an MP3 file in `public/audio/` and set `NEXT_PUBLIC_BACKGROUND_AUDIO_URL=/audio/your-track.mp3`.
+3. **Background Music Override** (optional):
+   - Uses `/audio/background-music.m4a` by default. To replace it without editing code, place another audio file in `public/audio/` and set `NEXT_PUBLIC_BACKGROUND_AUDIO_URL=/audio/your-track.mp3`.
 
 ## Replacing Placeholder Gallery Photos
 

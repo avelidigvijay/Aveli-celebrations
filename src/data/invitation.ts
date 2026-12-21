@@ -153,10 +153,12 @@ export const INVITATION_DATA = {
       "Warangal District.",
     ],
     mapQuery: "Devunoor Village, Dharmasagar Mandal, Warangal District, Telangana",
-    // Uses confirmed address query — override with exact link via env vars if desired
+    // Exact Google Maps share link provided for directions; override via env vars if desired
     directionsUrl:
       process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
-      "https://www.google.com/maps/search/?api=1&query=Devunoor+Village%2C+Dharmasagar+Mandal%2C+Warangal+District%2C+Telangana",
+      "https://maps.app.goo.gl/knVb5pDkGAeVakMB6?g_st=aw",
+    // Short links (maps.app.goo.gl) cannot be loaded directly inside an iframe.
+    // Override with the resolved coordinates or Google Maps Embed URL via env var or below.
     embedUrl:
       process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL ||
       "https://maps.google.com/maps?q=Devunoor+Village,+Dharmasagar+Mandal,+Warangal+District,+Telangana&t=&z=13&ie=UTF8&iwloc=&output=embed",
