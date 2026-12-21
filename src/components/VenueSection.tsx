@@ -88,7 +88,7 @@ export default function VenueSection() {
                 src={INVITATION_DATA.venue.embedUrl}
                 className="w-full h-full border-0 bg-cream"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
               />
             </div>
