@@ -95,6 +95,8 @@ export const INVITATION_DATA = {
   birthday: {
     heading: "Birthday Celebrations",
     subtitle: "Of our younger son & daughter",
+    partyHeading: "Birthday Party",
+    partyStartTime: "Starts from 4:00 P.M.",
     programHeading: "Cultural Programs",
     startTime: "Starts from 4:15 P.M.",
     intro:

@@ -69,14 +69,26 @@ export default function CulturalSection() {
 
           <GoldDivider className="my-6" />
 
-          <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl border border-gold-light/50 bg-[#2C0B10]/70 px-6 py-3 backdrop-blur-sm shadow-gold">
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase text-gold-light">
-              {INVITATION_DATA.birthday.programHeading}
-            </span>
-            <span className="hidden sm:inline text-gold/60">&bull;</span>
-            <span className="text-sm sm:text-base font-medium tracking-wider text-ivory/95">
-              {INVITATION_DATA.birthday.startTime}
-            </span>
+          <div className="flex flex-col items-center gap-3">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl border border-gold-light/50 bg-[#2C0B10]/70 px-6 py-3 backdrop-blur-sm shadow-gold">
+              <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase text-gold-light">
+                {INVITATION_DATA.birthday.partyHeading}
+              </span>
+              <span className="hidden sm:inline text-gold/60">&bull;</span>
+              <span className="text-sm sm:text-base font-medium tracking-wider text-ivory/95">
+                {INVITATION_DATA.birthday.partyStartTime}
+              </span>
+            </div>
+
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl border border-gold-light/50 bg-[#2C0B10]/70 px-6 py-3 backdrop-blur-sm shadow-gold">
+              <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] uppercase text-gold-light">
+                {INVITATION_DATA.birthday.programHeading}
+              </span>
+              <span className="hidden sm:inline text-gold/60">&bull;</span>
+              <span className="text-sm sm:text-base font-medium tracking-wider text-ivory/95">
+                {INVITATION_DATA.birthday.startTime}
+              </span>
+            </div>
           </div>
 
           <p className="mt-5 max-w-xl mx-auto text-sm sm:text-base text-sandalwood/90 leading-relaxed">
