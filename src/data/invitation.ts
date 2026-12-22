@@ -192,14 +192,6 @@ export const INVITATION_DATA = {
       isPlaceholder: true,
     },
     {
-      id: "sacred-backdrop",
-      title: "Auspicious Threshold",
-      caption: "Temple-inspired decor welcoming beloved family & friends",
-      category: "Family",
-      image: "/images/hero-backdrop.jpg",
-      isPlaceholder: true,
-    },
-    {
       id: "festive-stage",
       title: "Evening Stage",
       caption: "Festive setting for Birthday & Cultural Celebrations",

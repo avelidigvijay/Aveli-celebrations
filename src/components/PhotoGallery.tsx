@@ -6,12 +6,18 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GalleryItem, INVITATION_DATA } from "@/data/invitation";
 import { GoldDivider } from "./OrnamentalMotifs";
 
-const CATEGORIES: Array<"All" | GalleryItem["category"]> = [
-  "All",
+const ALL_CATEGORIES: Array<GalleryItem["category"]> = [
   "Family",
   "House",
   "Children",
   "Celebrations",
+];
+
+const CATEGORIES: Array<"All" | GalleryItem["category"]> = [
+  "All",
+  ...ALL_CATEGORIES.filter((category) =>
+    INVITATION_DATA.galleryItems.some((item) => item.category === category)
+  ),
 ];
 
 export default function PhotoGallery() {
