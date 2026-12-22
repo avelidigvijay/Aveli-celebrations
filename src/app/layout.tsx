@@ -23,7 +23,16 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "AVELI'S Invitation | Housewarming, Ceremonies & Birthday Celebrations",
   description:
     "Join Smt. & Sri Mangalagowri-Damodar Rao Aveli on Saturday, 2nd January 2027 at Padma Nilayam, Devunoor Village, Dharmasagar Mandal, Warangal District for our Housewarming, Sudarshana Homam, Naming & Ear Piercing Ceremony, Sri Laxminarayana Kalyanam, and Birthday & Cultural Celebrations.",
@@ -41,8 +50,26 @@ export const metadata: Metadata = {
     title: "AVELI'S Invitation — 2nd January 2027",
     description:
       "|| Om Shri Ganeshaya Namah || Cordially inviting you to our family celebrations at Padma Nilayam, Warangal District.",
+    url: "/",
+    siteName: "AVELI'S Invitation",
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AVELI'S Invitation — Padma Nilayam, Saturday 2nd January 2027",
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AVELI'S Invitation — 2nd January 2027",
+    description:
+      "|| Om Shri Ganeshaya Namah || Cordially inviting you to our family celebrations at Padma Nilayam, Warangal District.",
+    images: ["/images/og-preview.jpg"],
   },
 };
 
