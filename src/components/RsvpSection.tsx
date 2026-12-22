@@ -6,18 +6,49 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { GoldDivider } from "./OrnamentalMotifs";
 
 export default function RsvpSection() {
-  const [name, setName] = useState("");
   const [attendees, setAttendees] = useState("2");
+  const [guestNames, setGuestNames] = useState<string[]>(["", ""]);
   const [attendance, setAttendance] = useState<"attending" | "declining">("attending");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "unconfigured">("idle");
   const [feedback, setFeedback] = useState("");
 
+  const attendeeCount = Math.max(1, Math.min(10, Number(attendees) || 1));
+
+  const handleAttendeesChange = (value: string) => {
+    const count = Math.max(1, Math.min(10, Number(value) || 1));
+    setAttendees(String(count));
+    setGuestNames((prev) => {
+      if (prev.length === count) return prev;
+      if (prev.length > count) return prev.slice(0, count);
+      return [...prev, ...Array(count - prev.length).fill("")];
+    });
+  };
+
+  const handleGuestNameChange = (index: number, value: string) => {
+    setGuestNames((prev) => {
+      const next = [...prev];
+      next[index] = value;
+      return next;
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
+
+    const activeNames =
+      attendance === "attending"
+        ? Array.from({ length: attendeeCount }, (_, idx) => (guestNames[idx] ?? "").trim())
+        : [(guestNames[0] ?? "").trim()];
+
+    const missingIndex = activeNames.findIndex((guestName) => guestName.length < 2);
+    if (missingIndex !== -1) {
       setStatus("error");
-      setFeedback("Please enter your name before submitting.");
+      setFeedback(
+        attendance === "attending" && attendeeCount > 1
+          ? `Please enter the full name for Guest ${missingIndex + 1} before submitting.`
+          : "Please enter your name before submitting."
+      );
       return;
     }
 
@@ -29,8 +60,9 @@ export default function RsvpSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(),
-          attendees: Number(attendees) || 1,
+          name: activeNames[0],
+          guestNames: activeNames,
+          attendees: attendance === "attending" ? attendeeCount : 0,
           attendance,
           message: message.trim(),
         }),
@@ -55,8 +87,8 @@ export default function RsvpSection() {
 
       setStatus("success");
       setFeedback(data.message || "Thank you! Your presence is eagerly awaited.");
-      setName("");
       setAttendees("2");
+      setGuestNames(["", ""]);
       setMessage("");
     } catch {
       setStatus("error");
@@ -164,44 +196,74 @@ export default function RsvpSection() {
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="rsvp-name"
-                    className="block text-xs font-semibold tracking-[0.18em] uppercase text-ink mb-2"
-                  >
-                    Guest Name *
-                  </label>
-                  <input
-                    id="rsvp-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-gold/45 bg-ivory/90 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
-                  />
-                </div>
+                {attendance === "attending" ? (
+                  <>
+                    <div>
+                      <label
+                        htmlFor="rsvp-attendees"
+                        className="block text-xs font-semibold tracking-[0.18em] uppercase text-ink mb-2"
+                      >
+                        Number of Attendees
+                      </label>
+                      <select
+                        id="rsvp-attendees"
+                        value={attendees}
+                        onChange={(e) => handleAttendeesChange(e.target.value)}
+                        className="w-full rounded-xl border border-gold/45 bg-ivory/90 px-4 py-3 text-sm text-ink focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
+                      >
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
+                          <option key={num} value={num}>
+                            {num} {num === 1 ? "Guest" : "Guests"}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                {attendance === "attending" && (
+                    <div>
+                      <label
+                        htmlFor="rsvp-guest-name-0"
+                        className="block text-xs font-semibold tracking-[0.18em] uppercase text-ink mb-2"
+                      >
+                        {attendeeCount === 1 ? "Guest Name *" : "Guest Names *"}
+                      </label>
+                      <div className="space-y-3">
+                        {Array.from({ length: attendeeCount }, (_, idx) => (
+                          <input
+                            key={idx}
+                            id={`rsvp-guest-name-${idx}`}
+                            type="text"
+                            required
+                            value={guestNames[idx] ?? ""}
+                            onChange={(e) => handleGuestNameChange(idx, e.target.value)}
+                            placeholder={
+                              attendeeCount === 1
+                                ? "Enter your full name"
+                                : `Guest ${idx + 1} full name`
+                            }
+                            aria-label={`Guest ${idx + 1} name`}
+                            className="w-full rounded-xl border border-gold/45 bg-ivory/90 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
                   <div>
                     <label
-                      htmlFor="rsvp-attendees"
+                      htmlFor="rsvp-name"
                       className="block text-xs font-semibold tracking-[0.18em] uppercase text-ink mb-2"
                     >
-                      Number of Attendees
+                      Guest Name *
                     </label>
-                    <select
-                      id="rsvp-attendees"
-                      value={attendees}
-                      onChange={(e) => setAttendees(e.target.value)}
-                      className="w-full rounded-xl border border-gold/45 bg-ivory/90 px-4 py-3 text-sm text-ink focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
-                        <option key={num} value={num}>
-                          {num} {num === 1 ? "Guest" : "Guests"}
-                        </option>
-                      ))}
-                    </select>
+                    <input
+                      id="rsvp-name"
+                      type="text"
+                      required
+                      value={guestNames[0] ?? ""}
+                      onChange={(e) => handleGuestNameChange(0, e.target.value)}
+                      placeholder="Enter your full name"
+                      className="w-full rounded-xl border border-gold/45 bg-ivory/90 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-maroon focus:outline-none focus:ring-2 focus:ring-gold/40"
+                    />
                   </div>
                 )}
 
